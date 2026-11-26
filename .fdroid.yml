@@ -1,7 +1,9 @@
 Categories:
-  - Money
-  - Time
+  - Diet
+  - Finance Manager
   - Sports & Health
+  - Task
+  - Time Tracker
 License: GPL-3.0-or-later
 AuthorName: Shanmugananthan
 SourceCode: https://github.com/iamshanmugananthan/soulstate
@@ -35,15 +37,20 @@ Builds:
       - flutter@3.47.3
     rm:
       - ios
+      - linux
       - macos
       - windows
+      - web
     prebuild:
-      - sed -i 's/compileSdk = 37/compileSdk = 35/g' android/app/build.gradle.kts || true
-      - sed -i 's/targetSdk = 36/targetSdk = 35/g' android/app/build.gradle.kts || true
-    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
       - $$flutter$$/bin/flutter config --no-analytics
-      - $$flutter$$/bin/flutter pub get
+      - $$flutter$$/bin/flutter pub get --enforce-lockfile
+    scandelete:
+      - .pub-cache
+    build:
+      - export PUB_CACHE=$(pwd)/.pub-cache
       - $$flutter$$/bin/flutter build apk --release --no-tree-shake-icons
+    ndk: r28c
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
